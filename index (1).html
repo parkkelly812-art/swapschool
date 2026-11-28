@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapSchool – Student Exchange Platform for Bato National High School</title>
+<meta name="description" content="Share more. Waste less. Help each other. Exchange or give away reusable school supplies at Bato National High School.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♻️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14264a; --paper:#f7f9fc; --line:#cfe0f5; --margin:#e5484d;
+  --hi:#ffe14d; --green:#1f8a5b; --card:#ffffff; --muted:#5a6882;
+  --head:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--ink:#e8eefc;--paper:#0f1830;--line:#22335c;--card:#17233f;--muted:#9fb0d0;--green:#4cc38a}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 var(--body);color:var(--ink);background:var(--paper);
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);
+  min-height:100vh}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0 0 .5em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--margin);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.site{background:var(--ink);color:var(--paper);position:sticky;top:0;z-index:20}
+:root[data-x]{}
+@media (prefers-color-scheme:dark){header.site{background:#0a1226;color:#e8eefc}}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 1.4rem var(--head);text-decoration:none;margin-right:auto;color:inherit;background:none;border:0;cursor:pointer;padding:6px 0}
+.logo span{background:var(--hi);color:#14264a;padding:0 6px;border-radius:3px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{padding:8px 11px;border-radius:6px;text-decoration:none;font-weight:500;font-size:.95rem;color:inherit}
+nav a:hover{background:rgba(255,255,255,.12)}
+nav a.on{background:var(--hi);color:#14264a}
+main{padding:34px 0 60px;min-height:70vh}
+section.page{display:none}
+section.page.on{display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center;padding:20px 0 30px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+.hl{background:linear-gradient(transparent 58%,var(--hi) 58% 92%,transparent 92%)}
+.hero p.lead{font-size:1.15rem;max-width:34em;color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.stat{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font:800 1.9rem var(--head)}
+.stat small{color:var(--muted)}
+.searchbox{display:flex;gap:8px;margin:20px 0 8px;max-width:520px}
+input,select,textarea{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:90px;resize:vertical}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:3px 4px 0 var(--margin)}
+.btn.alt{background:var(--hi);color:#14264a}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.btn.danger{background:var(--margin);border-color:var(--margin);color:#fff}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
+.chip{border:2px solid var(--ink);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:26px 26px 26px 54px;position:relative;
+  background-image:linear-gradient(90deg,transparent 38px,var(--margin) 38px 40px,transparent 40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item{background:var(--card);border:2px solid var(--ink);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;width:100%}
+.item:hover{box-shadow:4px 5px 0 var(--ink)}
+.thumb{aspect-ratio:4/3;background:var(--line);display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item .body{padding:12px 14px 14px}
+.item h3{font-size:1.15rem;margin:0 0 4px}
+.meta{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:4px;background:var(--hi);color:#14264a}
+.tag.give{background:var(--green);color:#fff}
+.tag.gone{background:var(--muted);color:#fff}
+.item.claimed .thumb{filter:grayscale(1);opacity:.6}
+.empty{padding:40px 10px;text-align:center;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.how div{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px;counter-increment:s}
+.how div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hi);color:#14264a;font:800 1.1rem var(--head);margin-bottom:8px}
+form.f{display:grid;gap:14px;max-width:620px}
+label{font-weight:700;display:grid;gap:4px}
+label small{font-weight:400;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.preview{max-width:220px;border-radius:8px;border:2px solid var(--ink);display:none}
+dialog{border:2px solid var(--ink);border-radius:12px;padding:0;max-width:520px;width:calc(100% - 28px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,38,.6)}
+dialog .in{padding:20px}
+dialog .thumb{border-radius:8px;margin-bottom:12px;aspect-ratio:16/10}
+.close{float:right}
+.contact{background:var(--hi);color:#14264a;border-radius:8px;padding:12px 14px;margin:12px 0;font-weight:500}
+.rules li{margin-bottom:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:8px;z-index:50;display:none}
+footer{border-top:2px solid var(--ink);padding:22px 0;color:var(--muted);font-size:.9rem;background:var(--paper)}
+.sec-title{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr}.sheet{padding:20px 16px 20px 46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="SwapSchool home">Swap<span>School</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-p="home">Home</a>
+      <a href="#browse" data-p="browse">Browse Items</a>
+      <a href="#exchange" data-p="exchange">Exchange</a>
+      <a href="#post" data-p="post">Post an Item</a>
+      <a href="#how" data-p="how">How It Works</a>
+      <a href="#about" data-p="about">About Us</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="page" id="home">
+  <div class="hero">
+    <div>
+      <h1>Share more. <span class="hl">Waste less.</span> Help each other.</h1>
+      <p class="lead">Give your school items a second life. Find what you need from fellow students at Bato National High School.</p>
+      <form class="searchbox" id="homeSearch" role="search">
+        <input id="homeQ" type="search" placeholder="Search books, supplies, uniforms…" aria-label="Search items">
+        <button class="btn alt" type="submit">Search</button>
+      </form>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="sAvail">0</b><small>available now</small></div>
+        <div class="stat"><b id="sFree">0</b><small>free giveaways</small></div>
+        <div class="stat"><b id="sDone">0</b><small>items reused</small></div>
+      </div>
+    </div>
+    <div class="sheet">
+      <h2>Don’t throw it away. Swap it!</h2>
+      <p>Help another student while making use of what you already have.</p>
+      <a class="btn" href="#post">Post an item</a>
+    </div>
+  </div>
+  <div class="sec-title"><h2>Browse categories</h2></div>
+  <div class="cats" id="homeCats"></div>
+  <div class="sec-title"><h2>Available items</h2><a href="#browse" class="btn ghost sm">See all items</a></div>
+  <div class="grid" id="homeGrid"></div>
+</section>
+
+<!-- BROWSE -->
+<section class="page" id="browse">
+  <div class="sec-title"><h1>Browse Items</h1><span class="meta" id="bCount"></span></div>
+  <div class="row" style="max-width:620px;margin-bottom:12px">
+    <input id="bQ" type="search" placeholder="Search items…" aria-label="Search items">
+    <select id="bSort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A to Z</option></select>
+  </div>
+  <div class="cats" id="bCats" role="group" aria-label="Category filter"></div>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500;margin-bottom:16px"><input type="checkbox" id="bShowGone" style="width:auto"> Show claimed items</label>
+  <div class="grid" id="bGrid"></div>
+</section>
+
+<!-- EXCHANGE -->
+<section class="page" id="exchange">
+  <div class="sec-title"><h1>Exchange</h1></div>
+  <p class="meta" style="max-width:40em">Items students want to swap for something else, or give away for free.</p>
+  <div class="cats" id="xTypes" role="group" aria-label="Type filter"></div>
+  <div class="grid" id="xGrid"></div>
+</section>
+
+<!-- POST -->
+<section class="page" id="post">
+  <h1>Post an Item</h1>
+  <p class="meta">Only post items that are still usable and allowed by school rules.</p>
+  <div class="sheet">
+  <form class="f" id="postForm">
+    <label>Item name <input name="title" required maxlength="60" placeholder="e.g. Scientific calculator (Casio fx-991)"></label>
+    <div class="row">
+      <label>Category
+        <select name="cat" required></select>
+      </label>
+      <label>Condition
+        <select name="cond" required><option>Like new</option><option selected>Good</option><option>Fair</option><option>Well used</option></select>
+      </label>
+    </div>
+    <label>I want to
+      <select name="type" required>
+        <option value="give">Give it away (free)</option>
+        <option value="swap">Swap it for another item</option>
+      </select>
+    </label>
+    <label>Description <textarea name="desc" required maxlength="400" placeholder="Grade level, subject, what’s included, any damage…"></textarea></label>
+    <label>Photo <small>Optional. Clear photo of the item.</small>
+      <input type="file" accept="image/*" id="photo">
+      <img class="preview" id="prev" alt="Photo preview">
+    </label>
+    <div class="row">
+      <label>Your name <input name="owner" required maxlength="40"></label>
+      <label>Grade &amp; section <input name="sec" required maxlength="30" placeholder="e.g. Grade 9 – Rizal"></label>
+    </div>
+    <label>How to contact you <small>Shown to students who request your item. Example: Messenger name or class section.</small>
+      <input name="contact" required maxlength="80">
+    </label>
+    <label>4-digit PIN <small>You will need it to mark the item as claimed or delete it later.</small>
+      <input name="pin" required inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="1234" autocomplete="off">
+    </label>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:6px"> I confirm this item is allowed by the school and I’m not selling it. I understand my name, section, and photo will be visible to other BNHS students. My contact is shown only when someone requests the item.</label>
+    <button class="btn alt" type="submit">Post item</button>
+  </form>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="page" id="how">
+  <h1>How It Works</h1>
+  <div class="how">
+    <div><h3>Post an item</h3><p>Add a photo, condition, and description of a school item you want to exchange or give away.</p></div>
+    <div><h3>Browse available items</h3><p>Look through books, supplies, uniforms, and other permitted school items.</p></div>
+    <div><h3>Request or exchange</h3><p>Press “Request this item” to see the poster’s contact details, then agree on a safe meet-up.</p></div>
+    <div><h3>Reuse instead of waste</h3><p>The poster marks the item as claimed. Another student just saved money and reduced waste.</p></div>
+  </div>
+  <h2 style="margin-top:34px">Exchange rules</h2>
+  <div class="sheet"><ul class="rules">
+    <li>No selling. SwapSchool is for giving and swapping only.</li>
+    <li>Meet inside school grounds, during school hours, preferably near a teacher or the guard.</li>
+    <li>Be honest about the item’s condition.</li>
+    <li>Do not post items prohibited by the school, or anything unsafe or inappropriate.</li>
+    <li>Never share home addresses or private information.</li>
+    <li>Be kind and respectful. Say thank you.</li>
+    <li>Report concerns to a teacher or the SwapSchool adviser.</li>
+  </ul></div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <h1>About Us</h1>
+  <div class="sheet">
+    <p><b>SwapSchool</b> is a student-centered digital exchange platform for Bato National High School (BNHS). Its main purpose is reuse, sharing, and accessibility, not profit.</p>
+    <h3>Goals</h3>
+    <ul class="rules">
+      <li>Help students access school materials they need.</li>
+      <li>Reduce waste by giving usable items another chance.</li>
+      <li>Encourage cooperation and generosity among students.</li>
+      <li>Make sharing easier through digital connectivity.</li>
+    </ul>
+    <h3>Why it’s an innovation</h3>
+    <ul class="rules">
+      <li><b>Human needs:</b> access to school materials and a culture of sharing.</li>
+      <li><b>Historical forces:</b> growing awareness of waste and limited resources.</li>
+      <li><b>Globalization:</b> reuse and resource efficiency are worldwide practices.</li>
+      <li><b>Digital connectivity:</b> students discover items online instead of relying only on announcements.</li>
+    </ul>
+    <p class="meta">Pilot school: Bato National High School. Add your team’s names here.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">SwapSchool · A student exchange platform for Bato National High School. Share more. Waste less. Help each other.</div></footer>
+
+<dialog id="dlg"><div class="in" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='swapschool.items.v1';
+var CATS=[['Books & reviewers','📚'],['Notebooks','📓'],['Calculators','🧮'],['Bags','🎒'],['Uniforms','👔'],['Supplies','✏️'],['Art materials','🎨']];
+var EMO={}; CATS.forEach(function(c){EMO[c[0]]=c[1]});
+var state={cat:'All',xtype:'All'};
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function $(id){return document.getElementById(id)}
+
+/* ---------- shared database (Supabase) ---------- */
+var cfg=window.SWAPSCHOOL_CONFIG||{};
+var sb=null,items=[];
+try{if(cfg.url&&cfg.url.indexOf('http')===0&&cfg.anonKey&&window.supabase)sb=window.supabase.createClient(cfg.url,cfg.anonKey)}catch(e){}
+if(!sb)document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="contact"><b>Not connected yet.</b> Add your Supabase URL and key in config.js (see README.md).</div>');
+async function refresh(){
+  if(!sb)return;
+  var r=await sb.from('items').select('id,title,cat,cond,type,desc:description,owner,sec,photo,status,at:created_at')
+    .in('status',['open','claimed']).order('created_at',{ascending:false}).limit(300);
+  if(r.error){console.error(r.error);toast('Could not load items: '+(r.error.message||'unknown error'));return}
+  items=r.data.map(function(x){x.at=new Date(x.at).getTime();return x});
+  renderAll();
+}
+
+/* ---------- ui helpers ---------- */
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){t.style.display='none'},3200)}
+function ago(ts){var m=Math.round((Date.now()-ts)/60000);if(m<60)return Math.max(m,1)+' min ago';var h=Math.round(m/60);if(h<24)return h+' hr ago';var d=Math.round(h/24);return d+(d===1?' day ago':' days ago')}
+function typeTag(i){return i.status==='claimed'?'<span class="tag gone">Claimed</span>':(i.type==='give'?'<span class="tag give">Free</span>':'<span class="tag">Swap</span>')}
+function card(i){
+  var th=i.photo?'<img src="'+i.photo+'" alt="'+esc(i.title)+'">':'<span aria-hidden="true">'+(EMO[i.cat]||'📦')+'</span>';
+  return '<button class="item'+(i.status==='claimed'?' claimed':'')+'" data-id="'+i.id+'"><div class="thumb">'+th+'</div><div class="body">'+typeTag(i)+
+    '<h3>'+esc(i.title)+'</h3><div class="meta">'+esc(i.cat)+' · '+esc(i.cond)+'</div><div class="meta">'+ago(i.at)+'</div></div></button>';
+}
+function chips(el,list,cur,cb){
+  el.innerHTML='';
+  list.forEach(function(n){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;
+    b.setAttribute('aria-pressed',n===cur?'true':'false');
+    b.onclick=function(){cb(n)};el.appendChild(b);
+  });
+}
+function match(i,q){q=q.trim().toLowerCase();return !q||(i.title+' '+i.desc+' '+i.cat).toLowerCase().indexOf(q)>-1}
+function open_(){return items.filter(function(i){return i.status!=='claimed'})}
+function empty(msg){return '<div class="empty">'+msg+' <a href="#post">Post an item</a></div>'}
+
+/* ---------- renders ---------- */
+function renderHome(){
+  var o=open_();
+  $('sAvail').textContent=o.length;
+  $('sFree').textContent=o.filter(function(i){return i.type==='give'}).length;
+  $('sDone').textContent=items.length-o.length;
+  var catNames=CATS.map(function(c){return c[1]+' '+c[0]});
+  var box=$('homeCats');box.innerHTML='';
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=c[1]+' '+c[0];
+    b.onclick=function(){state.cat=c[0];location.hash='#browse'};box.appendChild(b);
+  });
+  var f=o.sort(function(a,b){return b.at-a.at}).slice(0,8);
+  $('homeGrid').innerHTML=f.length?f.map(card).join(''):empty('Nothing here yet.');
+}
+function renderBrowse(){
+  chips($('bCats'),['All'].concat(CATS.map(function(c){return c[0]})),state.cat,function(n){state.cat=n;renderBrowse()});
+  var q=$('bQ').value,s=$('bSort').value,g=$('bShowGone').checked;
+  var r=items.filter(function(i){return (g||i.status!=='claimed')&&(state.cat==='All'||i.cat===state.cat)&&match(i,q)});
+  r.sort(function(a,b){return s==='old'?a.at-b.at:s==='az'?a.title.localeCompare(b.title):b.at-a.at});
+  $('bCount').textContent=r.length+(r.length===1?' item':' items');
+  $('bGrid').innerHTML=r.length?r.map(card).join(''):empty('No items match.');
+}
+function renderExchange(){
+  chips($('xTypes'),['All','Free giveaways','Swaps'],state.xtype,function(n){state.xtype=n;renderExchange()});
+  var r=open_().filter(function(i){return state.xtype==='All'||(state.xtype==='Free giveaways'?i.type==='give':i.type==='swap')}).sort(function(a,b){return b.at-a.at});
+  $('xGrid').innerHTML=r.length?r.map(card).join(''):empty('No items in this list.');
+}
+function renderAll(){renderHome();renderBrowse();renderExchange()}
+
+/* ---------- routing ---------- */
+var PAGES=['home','browse','exchange','post','how','about'];
+function route(){
+  var h=(location.hash||'#home').slice(1);if(PAGES.indexOf(h)<0)h='home';
+  PAGES.forEach(function(p){$(p).classList.toggle('on',p===h)});
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.p===h);a.setAttribute('aria-current',a.dataset.p===h?'page':'false')});
+  if(h==='browse'||h==='exchange'||h==='home')renderAll();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- item dialog ---------- */
+function showItem(id){
+  var i=items.filter(function(x){return x.id===id})[0];if(!i)return;
+  var th=i.photo?'<img src="'+esc(i.photo)+'" alt="'+esc(i.title)+'">':'<span aria-hidden="true">'+(EMO[i.cat]||'📦')+'</span>';
+  var h='<button class="btn ghost sm close" id="dClose">Close</button>'+
+    '<div class="thumb">'+th+'</div>'+typeTag(i)+'<h2>'+esc(i.title)+'</h2>'+
+    '<p class="meta">'+esc(i.cat)+' · Condition: '+esc(i.cond)+' · Posted '+ago(i.at)+'</p>'+
+    '<p>'+esc(i.desc)+'</p><p class="meta">Posted by '+esc(i.owner)+' ('+esc(i.sec)+')</p>';
+  h+=i.status==='claimed'?'<p><b>This item has been claimed.</b></p>':'<div id="reqArea"><button class="btn alt" id="reqBtn">Request this item</button></div>';
+  h+='<details style="margin-top:16px"><summary>Owner options</summary><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="pinIn" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" style="max-width:150px" autocomplete="off">'+
+    (i.status==='claimed'?'':'<button class="btn sm" id="claimBtn">Mark as claimed</button>')+
+    '<button class="btn danger sm" id="delBtn">Delete</button></div></details>'+
+    '<p style="margin-top:14px"><button class="btn ghost sm" id="repBtn">Report this post</button></p>';
+  $('dlgBody').innerHTML=h;
+  var d=$('dlg');if(!d.open)d.showModal();
+  $('dClose').onclick=function(){d.close()};
+  var rb=$('reqBtn');
+  if(rb)rb.onclick=async function(){
+    rb.disabled=true;
+    var r=await sb.rpc('get_contact',{p_id:i.id});
+    if(r.error||!r.data){rb.disabled=false;toast('Could not get contact details. Try again.');return}
+    $('reqArea').innerHTML='<div class="contact">Contact '+esc(i.owner)+': <b>'+esc(r.data)+'</b></div>'+
+      '<p class="meta">Meet inside school grounds during school hours. Be polite and say thank you.</p>';
+  };
+  async function owner(fn){
+    var r=await sb.rpc(fn,{p_id:i.id,p_pin:$('pinIn').value});
+    if(r.error||r.data!==true){toast('Wrong PIN.');return false}return true;
+  }
+  var cb=$('claimBtn');
+  if(cb)cb.onclick=async function(){if(await owner('claim_item')){d.close();await refresh();toast('Marked as claimed. Thanks for sharing!')}};
+  $('delBtn').onclick=async function(){if(!confirm('Delete this post?'))return;if(await owner('delete_item')){d.close();await refresh();toast('Post deleted.')}};
+  $('repBtn').onclick=async function(){
+    var k='swapschool.rep.'+i.id;
+    try{if(localStorage.getItem(k)){toast('You already reported this post.');return}}catch(e){}
+    if(!confirm('Report this post to the moderators?'))return;
+    var r=await sb.rpc('report_item',{p_id:i.id});
+    if(r.error){toast('Could not send report.');return}
+    try{localStorage.setItem(k,'1')}catch(e){}
+    d.close();await refresh();toast('Thanks. The moderators will review it.');
+  };
+}
+document.addEventListener('click',function(e){
+  var c=e.target.closest&&e.target.closest('.item');if(c)showItem(c.dataset.id);
+  if(e.target===$('dlg'))$('dlg').close();
+});
+
+/* ---------- forms ---------- */
+var sel=document.querySelector('#postForm [name=cat]');
+CATS.forEach(function(c){var o=document.createElement('option');o.textContent=c[0];sel.appendChild(o)});
+
+var photoData='';
+$('photo').addEventListener('change',function(){
+  var f=this.files[0];photoData='';$('prev').style.display='none';if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var m=640,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      photoData=c.toDataURL('image/jpeg',.72);
+      $('prev').src=photoData;$('prev').style.display='block';
+    };
+    img.onerror=function(){toast('Could not read that image.')};
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+$('postForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  if(!sb){toast('The site is not connected to its database yet.');return}
+  var form=this,btn=form.querySelector('button[type=submit]'),f=new FormData(form),url=null;
+  btn.disabled=true;btn.textContent='Posting…';
+  try{
+    if(photoData){
+      var blob=await (await fetch(photoData)).blob();
+      var path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.jpg';
+      var up=await sb.storage.from('item-photos').upload(path,blob,{contentType:'image/jpeg'});
+      if(up.error)throw up.error;
+      url=sb.storage.from('item-photos').getPublicUrl(path).data.publicUrl;
+    }
+    var g=function(k){return String(f.get(k)).trim()};
+    var r=await sb.rpc('post_item',{p_title:g('title'),p_cat:g('cat'),p_cond:g('cond'),p_type:g('type'),p_description:g('desc'),
+      p_owner:g('owner'),p_sec:g('sec'),p_contact:g('contact'),p_pin:g('pin'),p_photo:url});
+    if(r.error)throw r.error;
+    form.reset();photoData='';$('prev').style.display='none';
+    await refresh();toast('Item posted!');location.hash='#browse';
+  }catch(err){toast('Could not post: '+(err.message||'try again.'))}
+  btn.disabled=false;btn.textContent='Post item';
+});
+$('homeSearch').addEventListener('submit',function(e){e.preventDefault();$('bQ').value=$('homeQ').value;state.cat='All';location.hash='#browse'});
+['bQ','bSort','bShowGone'].forEach(function(id){$(id).addEventListener('input',renderBrowse)});
+
+route();refresh();
+setInterval(function(){if(!document.hidden)refresh()},60000);
+})();
+</script>
+</body>
+</html>
